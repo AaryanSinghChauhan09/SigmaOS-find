@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SigmaOS Find
+Comment=Search your files by what they are about
+Exec=sigmaos-find toggle
+Icon=system-search
+Terminal=false
+Categories=Utility;
+Keywords=search;semantic;files;photos;documents;
+StartupWMClass=sigmaos-find
+NoDisplay=false

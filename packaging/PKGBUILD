@@ -1,13 +1,13 @@
 # Maintainer: Taha Nejad <paprikataha@gmail.com>
-# Omafind: local semantic file search for Omarchy. Builds the Rust workspace and bundles llama.cpp's own prebuilt
-# release (no compiling of llama.cpp): the libraries land in /usr/lib/omafind/engine, the headers only serve the build.
+# SigmaOS Find: local semantic file search for SigmaOS. Builds the Rust workspace and bundles llama.cpp's own prebuilt
+# release (no compiling of llama.cpp): the libraries land in /usr/lib/sigmaos-find/engine, the headers only serve the build.
 # From a checkout, `just package` builds this with the working tree standing in for the release tarball.
-pkgname=omafind
+pkgname=sigmaos-find
 pkgver=0.0.1
 pkgrel=1
 pkgdesc="Local, on-device semantic search over your files (photos, PDFs, documents, audio, video)"
 arch=(x86_64 aarch64)
-url="https://github.com/omacom/omafind"
+url="https://github.com/AaryanSinghChauhan09/SigmaOS-find"
 license=(MIT)
 _llama=b11635
 depends=(gcc-libs glibc vulkan-icd-loader ffmpeg ffmpegthumbnailer poppler tesseract tesseract-data-eng wl-clipboard libxkbcommon)
@@ -22,7 +22,7 @@ sha256sums_x86_64=('b70f9cc1b40ed1ebf5ba7d73b6b1585fd2c955e85acee954c24a1659f7b4
 sha256sums_aarch64=('4d4192252556e27a848383a6cf1ae652ca4b8350ab6fffd4c5eff26f857d4db8')
 # Cargo's dist profile does its own LTO and stripping; there is nothing left for a debug package.
 options=(!lto !debug)
-install=omafind.install
+install=sigmaos-find.install
 
 prepare() {
   # The engine prefix the build links against: upstream's libraries plus the matching headers.
@@ -37,25 +37,25 @@ prepare() {
 
 build() {
   cd "$pkgname-$pkgver"
-  export OMAFIND_LLAMA_DIR="$srcdir/engine" OMAFIND_LLAMA_RPATH=/usr/lib/omafind/engine
+  export SIGMAOS_FIND_LLAMA_DIR="$srcdir/engine" SIGMAOS_FIND_LLAMA_RPATH=/usr/lib/sigmaos-find/engine
   export CARGO_TARGET_DIR=target
   cargo build --profile dist --frozen
 }
 
 check() {
   cd "$pkgname-$pkgver"
-  export OMAFIND_LLAMA_DIR="$srcdir/engine"
-  cargo test --release --frozen -p omafind-core -p omafind-store -p omafind-extract -p omafind-index
+  export SIGMAOS_FIND_LLAMA_DIR="$srcdir/engine"
+  cargo test --release --frozen -p sigmaos-find-core -p sigmaos-find-store -p sigmaos-find-extract -p sigmaos-find-index
 }
 
 package() {
   cd "$pkgname-$pkgver"
-  install -Dm755 target/dist/omafind target/dist/omafindd target/dist/omafind-app -t "$pkgdir/usr/bin/"
-  install -Dm644 packaging/omafind.lua -t "$pkgdir/usr/share/omafind/hypr/"
-  install -Dm644 systemd/omafindd.service -t "$pkgdir/usr/lib/systemd/user/"
-  install -Dm644 packaging/omafind.desktop -t "$pkgdir/usr/share/applications/"
-  install -dm755 "$pkgdir/usr/lib/omafind/engine"
-  cp -a "$srcdir/engine/lib/." "$pkgdir/usr/lib/omafind/engine/"
+  install -Dm755 target/dist/sigmaos-find target/dist/sigmaos-findd target/dist/sigmaos-find-app -t "$pkgdir/usr/bin/"
+  install -Dm644 packaging/sigmaos_find.lua -t "$pkgdir/usr/share/sigmaos-find/hypr/"
+  install -Dm644 systemd/sigmaos-findd.service -t "$pkgdir/usr/lib/systemd/user/"
+  install -Dm644 packaging/sigmaos-find.desktop -t "$pkgdir/usr/share/applications/"
+  install -dm755 "$pkgdir/usr/lib/sigmaos-find/engine"
+  cp -a "$srcdir/engine/lib/." "$pkgdir/usr/lib/sigmaos-find/engine/"
   install -Dm644 "$srcdir/llama-$_llama/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE.llama.cpp"
   install -Dm644 LICENSE THIRD_PARTY_NOTICES.md -t "$pkgdir/usr/share/licenses/$pkgname/"
 }

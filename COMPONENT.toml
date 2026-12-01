@@ -1,6 +1,6 @@
 [component]
-name = "omafind"
-id = "sigmaos-omafind"
+name = "sigmaos-find"
+id = "sigmaos-find"
 kind = "component"
 license = "GPL-3.0-or-later"
 

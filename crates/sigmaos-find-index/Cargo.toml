@@ -1,0 +1,18 @@
+[package]
+name = "sigmaos-find-index"
+description = "Crawling chosen folders, deciding what to read, embedding it, and answering searches."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sigmaos-find-core = { path = "../sigmaos-find-core" }
+sigmaos-find-embed = { path = "../sigmaos-find-embed" }
+sigmaos-find-extract = { path = "../sigmaos-find-extract" }
+sigmaos-find-store = { path = "../sigmaos-find-store" }
+anyhow.workspace = true
+serde.workspace = true
+ignore = "0.4"
+
+[dev-dependencies]
+tempfile = "3"

@@ -1,0 +1,24 @@
+[package]
+name = "sigmaos-findd"
+description = "SigmaOS Find's daemon: watches the chosen folders, indexes in a worker child, answers searches over a socket."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sigmaos-findd"
+path = "src/main.rs"
+
+[dependencies]
+sigmaos-find-core = { path = "../sigmaos-find-core" }
+sigmaos-find-embed = { path = "../sigmaos-find-embed" }
+sigmaos-find-extract = { path = "../sigmaos-find-extract" }
+sigmaos-find-index = { path = "../sigmaos-find-index" }
+sigmaos-find-store = { path = "../sigmaos-find-store" }
+sigmaos-find-client = { path = "../sigmaos-find-client" }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+notify = "8"
+zbus = "5"
+signal-hook = "0.3"

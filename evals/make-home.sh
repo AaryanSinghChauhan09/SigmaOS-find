@@ -284,8 +284,8 @@ ffmpeg -loglevel error -y -f lavfi -i color=c=0x1e2030:s=1280x720:d=30 -i "$TB/a
 
 # --- code ----------------------------------------------------------------------------------------------------------
 mkdir -p "$H/dev/kestrel-sync/src" "$H/dev/weather-widget/src"
-cp "$REPO/crates/omafind-client/src/lib.rs" "$H/dev/kestrel-sync/src/client.rs"
-cp "$REPO/crates/omafind-setup/src/download.rs" "$H/dev/kestrel-sync/src/download.rs"
+cp "$REPO/crates/sigmaos-find-client/src/lib.rs" "$H/dev/kestrel-sync/src/client.rs"
+cp "$REPO/crates/sigmaos-find-setup/src/download.rs" "$H/dev/kestrel-sync/src/download.rs"
 cat > "$H/dev/weather-widget/src/forecast.ts" <<'EOF'
 // Fetches the hourly forecast and retries with exponential backoff when the API is rate limited.
 export interface Hour { time: string; tempC: number; rainMm: number }
@@ -354,11 +354,11 @@ stamp "2025-05-02 11:30" "Recordings/garage-call-2025-05-02.m4a"
 stamp "2025-02-24 19:00" "Videos/sleep-lecture-4.mp4"
 
 # --- what the app needs from the real home ----------------------------------------------------------------------------
-mkdir -p "$H/.local/state" "$H/.local/share" "$H/.config/omafind"
+mkdir -p "$H/.local/state" "$H/.local/share" "$H/.config/sigmaos-find"
 # The window takes its colors from the real SigmaOS theme and its fonts from the real user fonts.
 [[ -d $HOME/.local/state/sigmaos ]] && ln -s "$HOME/.local/state/sigmaos" "$H/.local/state/sigmaos"
 [[ -d $HOME/.local/share/fonts ]] && ln -s "$HOME/.local/share/fonts" "$H/.local/share/fonts"
 printf '[index]\nfolders = ["%s", "%s", "%s", "%s", "%s", "%s"]\ncode = ["%s"]\n' \
   "$H/Documents" "$H/Notes" "$H/Pictures" "$H/Downloads" "$H/Recordings" "$H/Videos" "$H/dev" \
-  > "$H/.config/omafind/config.toml"
+  > "$H/.config/sigmaos-find/config.toml"
 echo "made $H: $(find "$H" -type f -not -path '*/.config/*' | wc -l) files"

@@ -1,0 +1,9 @@
+post_install() {
+  echo "Open SigmaOS Find from the app launcher to set it up (model, folders, shortcut),"
+  echo "or run \`sigmaos-find setup\` in a terminal."
+}
+
+pre_remove() {
+  echo "SigmaOS Find's per-user pieces stay behind: ~/.config/hypr/sigmaos_find.lua (and its line in hyprland.lua), the"
+  echo "index and models in ~/.local/share/sigmaos-find. Run \`sigmaos-find uninstall\` as each user first to take them out."
+}

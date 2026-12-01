@@ -1,0 +1,32 @@
+[package]
+name = "sigmaos-find-app"
+description = "The SigmaOS Find search window, in GPUI Kit."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sigmaos-find-core = { path = "../sigmaos-find-core" }
+sigmaos-find-client = { path = "../sigmaos-find-client" }
+sigmaos-find-setup = { path = "../sigmaos-find-setup" }
+sigmaos-find-index = { path = "../sigmaos-find-index" }
+# Direct, for its engine path (DEP_LLAMA_RPATH in build.rs).
+sigmaos-find-embed = { path = "../sigmaos-find-embed" }
+sigmaos-find-extract = { path = "../sigmaos-find-extract" }
+gpui-kit.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+toml = "0.9"
+regex = "1"
+jiff = "0.2"
+futures = "0.3"
+notify = "8"
+# The desktop portal's folder chooser.
+zbus = "5"
+async-channel = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+# UI integration tests drive the real window headlessly (keys, typing, clicks).
+gpui-kit = { workspace = true, features = ["test-support"] }

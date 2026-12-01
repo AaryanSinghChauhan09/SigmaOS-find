@@ -5154,151 +5154,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "omafind-app"
-version = "0.0.1"
-dependencies = [
- "anyhow",
- "async-channel",
- "futures",
- "gpui-kit",
- "jiff",
- "notify",
- "omafind-client",
- "omafind-core",
- "omafind-embed",
- "omafind-extract",
- "omafind-index",
- "omafind-setup",
- "regex",
- "serde_json",
- "toml 0.9.12+spec-1.1.0",
- "tracing",
- "tracing-subscriber",
- "zbus",
-]
-
-[[package]]
-name = "omafind-cli"
-version = "0.0.1"
-dependencies = [
- "anyhow",
- "clap",
- "cliclack",
- "console",
- "omafind-client",
- "omafind-core",
- "omafind-embed",
- "omafind-index",
- "omafind-setup",
- "omafind-store",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "omafind-client"
-version = "0.0.1"
-dependencies = [
- "anyhow",
- "omafind-core",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "omafind-core"
-version = "0.0.1"
-dependencies = [
- "anyhow",
- "jiff",
- "serde",
- "toml 0.9.12+spec-1.1.0",
-]
-
-[[package]]
-name = "omafind-embed"
-version = "0.0.1"
-dependencies = [
- "anyhow",
- "bindgen",
- "omafind-core",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "omafind-extract"
-version = "0.0.1"
-dependencies = [
- "anyhow",
- "image",
- "jiff",
- "kamadak-exif",
- "omafind-core",
- "quick-xml 0.37.5",
- "tempfile",
- "zip",
-]
-
-[[package]]
-name = "omafind-index"
-version = "0.0.1"
-dependencies = [
- "anyhow",
- "ignore",
- "omafind-core",
- "omafind-embed",
- "omafind-extract",
- "omafind-store",
- "serde",
- "tempfile",
-]
-
-[[package]]
-name = "omafind-setup"
-version = "0.0.1"
-dependencies = [
- "anyhow",
- "omafind-client",
- "omafind-core",
- "omafind-index",
- "serde",
- "sha2 0.11.1",
- "ureq",
-]
-
-[[package]]
-name = "omafind-store"
-version = "0.0.1"
-dependencies = [
- "anyhow",
- "omafind-core",
- "rusqlite",
- "serde",
- "serde_json",
- "sqlite-vec",
- "tempfile",
-]
-
-[[package]]
-name = "omafindd"
-version = "0.0.1"
-dependencies = [
- "anyhow",
- "notify",
- "omafind-client",
- "omafind-core",
- "omafind-embed",
- "omafind-extract",
- "omafind-index",
- "omafind-store",
- "serde",
- "serde_json",
- "signal-hook",
- "zbus",
-]
-
-[[package]]
 name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6904,6 +6759,151 @@ name = "shlex"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+
+[[package]]
+name = "sigmaos-find-app"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "async-channel",
+ "futures",
+ "gpui-kit",
+ "jiff",
+ "notify",
+ "regex",
+ "serde_json",
+ "sigmaos-find-client",
+ "sigmaos-find-core",
+ "sigmaos-find-embed",
+ "sigmaos-find-extract",
+ "sigmaos-find-index",
+ "sigmaos-find-setup",
+ "toml 0.9.12+spec-1.1.0",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+]
+
+[[package]]
+name = "sigmaos-find-cli"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "clap",
+ "cliclack",
+ "console",
+ "serde",
+ "serde_json",
+ "sigmaos-find-client",
+ "sigmaos-find-core",
+ "sigmaos-find-embed",
+ "sigmaos-find-index",
+ "sigmaos-find-setup",
+ "sigmaos-find-store",
+]
+
+[[package]]
+name = "sigmaos-find-client"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "serde",
+ "serde_json",
+ "sigmaos-find-core",
+]
+
+[[package]]
+name = "sigmaos-find-core"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "jiff",
+ "serde",
+ "toml 0.9.12+spec-1.1.0",
+]
+
+[[package]]
+name = "sigmaos-find-embed"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "bindgen",
+ "serde",
+ "serde_json",
+ "sigmaos-find-core",
+]
+
+[[package]]
+name = "sigmaos-find-extract"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "image",
+ "jiff",
+ "kamadak-exif",
+ "quick-xml 0.37.5",
+ "sigmaos-find-core",
+ "tempfile",
+ "zip",
+]
+
+[[package]]
+name = "sigmaos-find-index"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "ignore",
+ "serde",
+ "sigmaos-find-core",
+ "sigmaos-find-embed",
+ "sigmaos-find-extract",
+ "sigmaos-find-store",
+ "tempfile",
+]
+
+[[package]]
+name = "sigmaos-find-setup"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "serde",
+ "sha2 0.11.1",
+ "sigmaos-find-client",
+ "sigmaos-find-core",
+ "sigmaos-find-index",
+ "ureq",
+]
+
+[[package]]
+name = "sigmaos-find-store"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "sigmaos-find-core",
+ "sqlite-vec",
+ "tempfile",
+]
+
+[[package]]
+name = "sigmaos-findd"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "notify",
+ "serde",
+ "serde_json",
+ "sigmaos-find-client",
+ "sigmaos-find-core",
+ "sigmaos-find-embed",
+ "sigmaos-find-extract",
+ "sigmaos-find-index",
+ "sigmaos-find-store",
+ "signal-hook",
+ "zbus",
+]
 
 [[package]]
 name = "signal-hook"
