@@ -1,5 +1,8 @@
 # Working on Omafind
 
+SigmaOS component: **SigmaOS-omafind**.
+
+
 Omafind is local, on-device semantic file search for SigmaOS: describe a thing ("dog on the beach", "the clause about
 pets in the lease", "where they talk about sleep") and it finds the photo, PDF page, passage, moment in a recording
 or video, or code. The review and the roadmap (phases 7–10, progress log) live in the "Omafind — architecture review and
