@@ -355,8 +355,8 @@ stamp "2025-02-24 19:00" "Videos/sleep-lecture-4.mp4"
 
 # --- what the app needs from the real home ----------------------------------------------------------------------------
 mkdir -p "$H/.local/state" "$H/.local/share" "$H/.config/omafind"
-# The window takes its colors from the real Omarchy theme and its fonts from the real user fonts.
-[[ -d $HOME/.local/state/omarchy ]] && ln -s "$HOME/.local/state/omarchy" "$H/.local/state/omarchy"
+# The window takes its colors from the real SigmaOS theme and its fonts from the real user fonts.
+[[ -d $HOME/.local/state/sigmaos ]] && ln -s "$HOME/.local/state/sigmaos" "$H/.local/state/sigmaos"
 [[ -d $HOME/.local/share/fonts ]] && ln -s "$HOME/.local/share/fonts" "$H/.local/share/fonts"
 printf '[index]\nfolders = ["%s", "%s", "%s", "%s", "%s", "%s"]\ncode = ["%s"]\n' \
   "$H/Documents" "$H/Notes" "$H/Pictures" "$H/Downloads" "$H/Recordings" "$H/Videos" "$H/dev" \
