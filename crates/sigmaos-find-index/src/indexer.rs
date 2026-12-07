@@ -135,7 +135,9 @@ impl<'a> Indexer<'a> {
                                 .map_err(|e| format!("{e:#}"));
                             // Here, while video frames and rendered pages are still on disk and off the model's thread.
                             if let Ok(chunks) = &result {
-                                sigmaos_find_extract::thumbs::pregenerate(&file.path, file.kind, chunks);
+                                sigmaos_find_extract::thumbs::pregenerate(
+                                    &file.path, file.kind, chunks,
+                                );
                             }
                             results.lock().unwrap().push((file, result));
                         }

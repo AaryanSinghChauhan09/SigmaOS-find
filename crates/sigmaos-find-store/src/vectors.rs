@@ -9,8 +9,8 @@
 use std::collections::HashMap;
 
 use anyhow::Result;
-use sigmaos_find_core::{FileKind, Modality};
 use rusqlite::params;
+use sigmaos_find_core::{FileKind, Modality};
 
 use crate::Store;
 

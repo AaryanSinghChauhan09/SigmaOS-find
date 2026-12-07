@@ -8,8 +8,8 @@ use std::path::PathBuf;
 use std::time::Duration;
 
 use anyhow::{Context, Result, bail};
-use sigmaos_find_core::{FileKind, Hit};
 use serde::{Deserialize, Serialize};
+use sigmaos_find_core::{FileKind, Hit};
 
 /// `$SIGMAOS_FIND_SOCKET`, else `$XDG_RUNTIME_DIR/sigmaos-find.sock`.
 pub fn socket_path() -> PathBuf {
@@ -208,8 +208,9 @@ impl Client {
     /// Connects, or fails with a message that says the daemon isn't running.
     pub fn connect() -> Result<Self> {
         let path = socket_path();
-        let stream = UnixStream::connect(&path)
-            .with_context(|| format!("sigmaos-findd isn't running ({} not open)", path.display()))?;
+        let stream = UnixStream::connect(&path).with_context(|| {
+            format!("sigmaos-findd isn't running ({} not open)", path.display())
+        })?;
         stream.set_read_timeout(Some(Duration::from_secs(120)))?;
         let reader = BufReader::new(stream.try_clone()?);
         Ok(Self { stream, reader })

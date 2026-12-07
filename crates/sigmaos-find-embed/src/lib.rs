@@ -118,8 +118,8 @@ fn init_backend(cpu_only: bool) {
         let chosen = std::env::var_os("SIGMAOS_FIND_BACKENDS")
             .filter(|v| !v.is_empty())
             .map(PathBuf::from);
-        let built_against =
-            Some(PathBuf::from(env!("SIGMAOS_FIND_ENGINE_LIB"))).filter(|p| !p.as_os_str().is_empty());
+        let built_against = Some(PathBuf::from(env!("SIGMAOS_FIND_ENGINE_LIB")))
+            .filter(|p| !p.as_os_str().is_empty());
         for folder in chosen.into_iter().chain(built_against) {
             if sys::ggml_backend_dev_count() > 0 {
                 break;

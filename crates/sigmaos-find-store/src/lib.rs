@@ -13,8 +13,8 @@ use std::path::{Path, PathBuf};
 use std::sync::Once;
 
 use anyhow::{Context, Result, bail};
-use sigmaos_find_core::{ChunkKind, FileKind, Modality};
 use rusqlite::{Connection, OptionalExtension, params};
+use sigmaos_find_core::{ChunkKind, FileKind, Modality};
 
 pub const SCHEMA_VERSION: u32 = 3;
 

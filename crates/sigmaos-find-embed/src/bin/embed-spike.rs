@@ -71,7 +71,10 @@ fn name(path: &Path) -> String {
 }
 
 fn load(args: &Args) -> Result<Embedder> {
-    let dir = args.models.clone().unwrap_or_else(sigmaos_find_core::model::dir);
+    let dir = args
+        .models
+        .clone()
+        .unwrap_or_else(sigmaos_find_core::model::dir);
     let models = Models::locate(&dir)?;
     let started = Instant::now();
     let embedder = Embedder::new(
@@ -419,7 +422,12 @@ fn text(args: &Args) -> Result<bool> {
 
 /// Text throughput at several batch sizes: 96 passages of ~350 tokens each.
 fn bench(args: &Args) -> Result<bool> {
-    let models = Models::locate(&args.models.clone().unwrap_or_else(sigmaos_find_core::model::dir))?;
+    let models = Models::locate(
+        &args
+            .models
+            .clone()
+            .unwrap_or_else(sigmaos_find_core::model::dir),
+    )?;
     let passages: Vec<String> = (0..96)
         .map(|i| prompts::document(Some("notes"), &format!("Meeting note {i}: the review moved to room {} because the projector failed again, and the team agreed to send the slides the night before. ", i % 7 + 2).repeat(9)))
         .collect();
