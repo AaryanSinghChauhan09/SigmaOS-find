@@ -132,8 +132,14 @@ pub fn candidates() -> Candidates {
         },
         configured: !chosen.is_empty() || !chosen_code.is_empty(),
         index_bytes: index_bytes(),
-        text_model: sigmaos_find_setup::download::present(&models, &sigmaos_find_setup::download::TEXT),
-        media_model: sigmaos_find_setup::download::present(&models, &sigmaos_find_setup::download::MEDIA),
+        text_model: sigmaos_find_setup::download::present(
+            &models,
+            &sigmaos_find_setup::download::TEXT,
+        ),
+        media_model: sigmaos_find_setup::download::present(
+            &models,
+            &sigmaos_find_setup::download::MEDIA,
+        ),
         binding: sigmaos_find_setup::hypr::installed().binding,
     }
 }
@@ -185,8 +191,8 @@ pub fn apply_setup(plan: Plan) -> Result<String> {
         if n == 1 { "" } else { "s" }
     ));
     if !Client::is_running() || !sigmaos_find_setup::daemon_enabled() {
-        let sigmaos-findd = std::env::current_exe()?.with_file_name("sigmaos-findd");
-        sigmaos_find_setup::start_daemon(&sigmaos-findd)?;
+        let findd = std::env::current_exe()?.with_file_name("sigmaos-findd");
+        sigmaos_find_setup::start_daemon(&findd)?;
         done.push("daemon started".into());
     }
     if sigmaos_find_setup::install_hyprland(plan.shortcut)? {

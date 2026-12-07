@@ -108,12 +108,12 @@ pub fn set_power(power: sigmaos_find_core::config::PowerConfig) -> Result<()> {
 }
 
 /// The user unit, pointing at this build's `sigmaos-findd`, unless a packaged unit exists in /usr/lib/systemd/user.
-pub fn install_unit(sigmaos-findd: &Path) -> Result<()> {
+pub fn install_unit(findd: &Path) -> Result<()> {
     if Path::new("/usr/lib/systemd/user/sigmaos-findd.service").exists() {
         return Ok(());
     }
     let unit = include_str!("../../../systemd/sigmaos-findd.service")
-        .replace("/usr/bin/sigmaos-findd", &sigmaos-findd.to_string_lossy());
+        .replace("/usr/bin/sigmaos-findd", &findd.to_string_lossy());
     let dir = sigmaos_find_core::paths::config_dir()
         .parent()
         .context("config dir")?
@@ -124,8 +124,8 @@ pub fn install_unit(sigmaos-findd: &Path) -> Result<()> {
 }
 
 /// Enables and starts the daemon with systemd. `sigmaos-findd_beside` is the daemon binary next to the caller.
-pub fn start_daemon(sigmaos-findd_beside: &Path) -> Result<()> {
-    install_unit(sigmaos-findd_beside)?;
+pub fn start_daemon(findd_beside: &Path) -> Result<()> {
+    install_unit(findd_beside)?;
     let ok = Command::new("systemctl")
         .args(["--user", "daemon-reload"])
         .status()

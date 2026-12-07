@@ -246,7 +246,10 @@ impl SearchView {
                 "waiting_for_ac" => format!("Waiting for a charger · {indexed} files"),
                 "stuck" => format!(
                     "Not indexing: {}",
-                    status.problem.as_deref().unwrap_or("see sigmaos-find doctor")
+                    status
+                        .problem
+                        .as_deref()
+                        .unwrap_or("see sigmaos-find doctor")
                 ),
                 _ if self.like.is_some() => format!(
                     "{} like {}",

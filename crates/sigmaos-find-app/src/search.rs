@@ -38,7 +38,7 @@ pub(crate) const TILE_GAP: f32 = 8.;
 /// Previews kept, most recent first: enough for a session of moving through results.
 const PREVIEWS_KEPT: usize = 200;
 
-gpui_kit::actions!(sigmaos-find, [NextFilter, PreviousFilter]);
+gpui_kit::actions!(sigmaos - find, [NextFilter, PreviousFilter]);
 
 /// The screen the window shows.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -771,8 +771,9 @@ impl SearchView {
 
     /// Opens a file where the match is, tells the daemon (frecency), and hides the window.
     pub(crate) fn open_hit(&self, hit: &Hit, locator: Option<Locator>) {
-        let words =
-            sigmaos_find_core::ranking::query_words(&sigmaos_find_core::query::parse(&self.searched).text);
+        let words = sigmaos_find_core::ranking::query_words(
+            &sigmaos_find_core::query::parse(&self.searched).text,
+        );
         let path = PathBuf::from(&hit.path);
         if let Err(error) = crate::actions::open(&path, hit.kind, locator, &words) {
             tracing::warn!("open {}: {error:#}", hit.path);
@@ -1174,7 +1175,12 @@ mod ui_tests {
     /// A window with the search view, as `main` opens it, talking to no daemon.
     fn open(cx: &mut TestAppContext) -> (AnyWindowHandle, Entity<SearchView>) {
         // A test search must never reach the real daemon (it would land in the search history).
-        unsafe { std::env::set_var("SIGMAOS_FIND_SOCKET", "/nonexistent/sigmaos-find-ui-test.sock") };
+        unsafe {
+            std::env::set_var(
+                "SIGMAOS_FIND_SOCKET",
+                "/nonexistent/sigmaos-find-ui-test.sock",
+            )
+        };
         cx.update(|cx| {
             gpui_kit::init(cx);
             cx.set_global(AppState {

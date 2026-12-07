@@ -69,9 +69,9 @@ use console::{Style, style};
 
 /// cliclack's theme with the active bar in ANSI blue, which SigmaOS's terminal themes map to the theme's accent, so
 /// the frame follows the desktop's colors.
-struct SigmaOS Find;
+struct SigmaOSFind;
 
-impl cliclack::Theme for SigmaOS Find {
+impl cliclack::Theme for SigmaOSFind {
     fn bar_color(&self, state: &cliclack::ThemeState) -> Style {
         match state {
             cliclack::ThemeState::Active => Style::new().blue(),
@@ -83,7 +83,7 @@ impl cliclack::Theme for SigmaOS Find {
 }
 
 pub fn init() {
-    cliclack::set_theme(SigmaOS Find);
+    cliclack::set_theme(SigmaOSFind);
 }
 
 /// Whether a command's output can be framed: both streams on a terminal. Piped or scripted output stays plain.

@@ -247,14 +247,20 @@ fn toggle() -> Result<()> {
             return Ok(());
         }
     }
-    let out = hypr(&["dispatch", "hl.dsp.workspace.toggle_special(\"sigmaos-find\")"])?;
+    let out = hypr(&[
+        "dispatch",
+        "hl.dsp.workspace.toggle_special(\"sigmaos-find\")",
+    ])?;
     anyhow::ensure!(out.trim() == "ok", "hyprctl: {}", out.trim());
     // Shown: make sure the keyboard is on it (a toggle from another window doesn't always move focus).
     let shown = hypr(&["-j", "monitors"])
         .map(|j| j.contains("\"name\": \"special:sigmaos-find\""))
         .unwrap_or(false);
     if shown {
-        let _ = hypr(&["dispatch", "hl.dsp.focus({ window = \"class:sigmaos-find\" })"]);
+        let _ = hypr(&[
+            "dispatch",
+            "hl.dsp.focus({ window = \"class:sigmaos-find\" })",
+        ]);
     }
     Ok(())
 }
@@ -273,7 +279,10 @@ fn watch(intro: bool) -> Result<()> {
                         .current
                         .as_deref()
                         .map(|c| {
-                            format!("  {}", sigmaos_find_core::paths::tilde(std::path::Path::new(c)))
+                            format!(
+                                "  {}",
+                                sigmaos_find_core::paths::tilde(std::path::Path::new(c))
+                            )
                         })
                         .unwrap_or_default();
                     eprintln!(
@@ -437,7 +446,10 @@ fn finished(s: &sigmaos_find_client::Status, busy_seen: &mut bool) -> bool {
 /// Files that couldn't be read, after a progress bar: the first few, and where to find the rest.
 fn report_failures(failures: &[(PathBuf, String)]) -> Result<()> {
     for (path, error) in failures.iter().take(8) {
-        cliclack::log::warning(format!("{}\n{error}", sigmaos_find_core::paths::tilde(path)))?;
+        cliclack::log::warning(format!(
+            "{}\n{error}",
+            sigmaos_find_core::paths::tilde(path)
+        ))?;
     }
     if failures.len() > 8 {
         cliclack::log::remark(format!(
@@ -470,11 +482,15 @@ fn index(
 ) -> Result<()> {
     let mut roots: Vec<Root> = folders
         .iter()
-        .map(|p| sigmaos_find_index::indexer::resolve_root(p).map(|path| Root { path, code: false }))
+        .map(|p| {
+            sigmaos_find_index::indexer::resolve_root(p).map(|path| Root { path, code: false })
+        })
         .collect::<Result<_>>()?;
     roots.extend(
         code.iter()
-            .map(|p| sigmaos_find_index::indexer::resolve_root(p).map(|path| Root { path, code: true }))
+            .map(|p| {
+                sigmaos_find_index::indexer::resolve_root(p).map(|path| Root { path, code: true })
+            })
             .collect::<Result<Vec<_>>>()?,
     );
     // The folders are remembered in the config, which the daemon reads too (not for a test index elsewhere).
@@ -794,7 +810,9 @@ fn search(
             ));
             ui::line(format!(
                 "   {}",
-                ui::dim(sigmaos_find_core::paths::tilde(std::path::Path::new(&hit.path)))
+                ui::dim(sigmaos_find_core::paths::tilde(std::path::Path::new(
+                    &hit.path
+                )))
             ));
             if !hit.snippet.is_empty() {
                 let room = console::Term::stderr().size().1 as usize;
@@ -1070,7 +1088,10 @@ fn status(index_path: &std::path::Path, json: bool) -> Result<()> {
             status
                 .current
                 .as_deref()
-                .map(|c| format!(" ({})", sigmaos_find_core::paths::tilde(std::path::Path::new(c))))
+                .map(|c| format!(
+                    " ({})",
+                    sigmaos_find_core::paths::tilde(std::path::Path::new(c))
+                ))
                 .unwrap_or_default()
         );
         if let Some(problem) = &status.problem {

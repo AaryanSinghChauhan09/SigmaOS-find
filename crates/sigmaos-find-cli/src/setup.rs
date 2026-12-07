@@ -206,7 +206,11 @@ pub fn run(options: Options) -> Result<()> {
     }
 
     // 5. The window, resident from now on.
-    if !dry && sigmaos_find_setup::start_app(&std::env::current_exe()?.with_file_name("sigmaos-find-app"))? {
+    if !dry
+        && sigmaos_find_setup::start_app(
+            &std::env::current_exe()?.with_file_name("sigmaos-find-app"),
+        )?
+    {
         cliclack::log::success("sigmaos-find-app started")?;
     }
     cliclack::outro(if shortcut {
@@ -237,9 +241,14 @@ pub fn uninstall(yes: bool, keep_data: bool) -> Result<()> {
             .status();
         cliclack::log::success("Stopped sigmaos-findd and removed its service")?;
     }
-    let _ = Command::new("pkill").args(["-x", "sigmaos-find-app"]).status();
+    let _ = Command::new("pkill")
+        .args(["-x", "sigmaos-find-app"])
+        .status();
     for path in hypr::uninstall()? {
-        cliclack::log::success(format!("Removed SigmaOS Find's lines from {}", tilde(&path)))?;
+        cliclack::log::success(format!(
+            "Removed SigmaOS Find's lines from {}",
+            tilde(&path)
+        ))?;
     }
     hypr::reload();
     let dirs = [

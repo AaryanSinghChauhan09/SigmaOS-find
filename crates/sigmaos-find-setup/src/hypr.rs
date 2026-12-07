@@ -152,7 +152,8 @@ pub fn uninstall() -> Result<Vec<PathBuf>> {
         let kept: Vec<&str> = text
             .lines()
             .filter(|l| {
-                !(l.contains("hypr.sigmaos_find") || l.contains("-- SigmaOS Find: search your files"))
+                !(l.contains("hypr.sigmaos_find")
+                    || l.contains("-- SigmaOS Find: search your files"))
             })
             .collect();
         if kept.len() != text.lines().count() {
