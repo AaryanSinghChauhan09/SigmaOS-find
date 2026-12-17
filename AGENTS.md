@@ -288,3 +288,7 @@ Then `./target/debug/sigmaos-find-app &`, `hyprctl clients -j` (class `sigmaos-f
 - Keep third-party media out of git (`evals/testbed/` is ignored); commit synthetic inputs only. That includes the
   README's `assets/screenshot.png`: retake it on the demo home (`just demo`, `just demo-app`) with nothing from the
   testbed on screen (its photos are Commons images under CC licenses), e.g. a search filtered to Documents.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-find-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
