@@ -1,6 +1,6 @@
 ---
 name: sigmaos-find-maintenance
-description: Maintain SigmaOS-find (sigmaos): Maintain SigmaOS-find implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-find (sigmaos): Maintain SigmaOS-find implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-find Maintenance & Parity Skill
