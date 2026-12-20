@@ -1,5 +1,6 @@
 [component]
 name = "sigmaos-find"
+description = "> Forked from upstream `omafind` (MIT). See `LICENSE` for attribution"
 id = "sigmaos-find"
 kind = "component"
 license = "GPL-3.0-or-later"
