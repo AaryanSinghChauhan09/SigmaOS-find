@@ -1,6 +1,6 @@
 # SigmaOS-find
 
-SigmaOS -find component.
+> Forked from upstream `omafind` (MIT). See `LICENSE` for attribution.
 
 ## Overview
 
