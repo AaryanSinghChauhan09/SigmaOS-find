@@ -35,7 +35,7 @@ power, desktop, model; Save stays disabled until something changes and leaving w
 through the desktop portal's chooser, `sigmaos-find-app/src/portal.rs`, which is flea on SigmaOS), `sigmaos-find doctor`, `sigmaos-find eval`
 (recall@1/@5 over `evals/queries.json`), `sigmaos-find uninstall`, code index (`code:` prefix, separate `code.sqlite`,
 whole-line stretches), `install.sh`, `packaging/PKGBUILD` (bundles the engine tarball into /usr/lib/sigmaos-find/engine).
-Notes with numbers: `docs/phase-0.md`.
+The numbered notes below record each phase.
 
 Phase 7 (search speed) and most of 8–9, 2026-10-15: vectors moved out of sqlite-vec into an in-memory int8 matrix
 with a float32 rescore (`sigmaos-find-store/src/vectors.rs`), schema 3 (int8 rows in `vectors`, float32 apart in
