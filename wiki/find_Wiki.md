@@ -1,6 +1,6 @@
 # SigmaOS-find Component Wiki
 
-SigmaOS SigmaOS-find component
+Local, on-device semantic file search for SigmaOS. Press `SUPER + CTRL + G`, describe what
 
 ## Overview
 
