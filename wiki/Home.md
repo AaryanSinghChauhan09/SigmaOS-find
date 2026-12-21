@@ -2,7 +2,7 @@
 
 ## Overview
 
-`SigmaOS-find` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-find` — Local, on-device semantic file search for SigmaOS. Press `SUPER + CTRL + G`, describe what. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
