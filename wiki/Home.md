@@ -1,7 +1,5 @@
 # SigmaOS-find
 
-> Forked from upstream `omafind` (MIT). See `LICENSE` for attribution.
-
 ## Overview
 
 `SigmaOS-find` is a SigmaOS component repository. It follows the fleet-wide

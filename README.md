@@ -1,7 +1,5 @@
 # SigmaOS Find
 
-> Forked from upstream `omafind` (MIT). See `LICENSE` for attribution.
-
 Local, on-device semantic file search for [SigmaOS](https://sigmaos.org). Press `SUPER + CTRL + G`, describe what
 you're looking for, and SigmaOS Find finds it: *a dog on the beach* finds the photo, *the clause about pets in the lease*
 finds the page of the PDF, *where they talk about sleep* finds the moment in the recording. Photos, screenshots (with
