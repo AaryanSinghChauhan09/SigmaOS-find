@@ -1,6 +1,6 @@
 [component]
 name = "sigmaos-find"
-description = "Find — component for SigmaOS"
+description = "Local, on-device semantic file search for SigmaOS. Press `SUPER + CTRL + G`, describe what"
 id = "sigmaos-find"
 kind = "component"
 license = "GPL-3.0-or-later"

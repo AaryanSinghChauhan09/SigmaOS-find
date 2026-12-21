@@ -7,11 +7,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-find
-- **Description:** Find — component for SigmaOS
+- **Description:** Local, on-device semantic file search for SigmaOS. Press `SUPER + CTRL + G`, describe what
 - **Implementation:** Rust — 68 source file(s), ~21249 LOC + 7 shell script(s), ~668 LOC
 - **Language:** rust · **Maturity:** implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: refresh STATUS.md what's-next + skill maturity + generated snapshots (2026-12-21)
+- **Last commit:** docs: normalize fork attribution + refresh README/wiki identity (2026-12-21)
 - **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
