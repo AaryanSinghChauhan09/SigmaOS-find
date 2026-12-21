@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-find
 - **Description:** > Forked from upstream `omafind` (MIT). See `LICENSE` for attribution
-- **Implementation:** Rust crate — 1 source file(s), ~23 LOC
+- **Implementation:** Rust — 68 source file(s), ~21249 LOC + 7 shell script(s), ~668 LOC
 - **Language:** rust · **Maturity:** unknown
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: fix broken local links and missing referenced files (2026-12-21)
+- **Last commit:** docs(skill): fill maintenance status fields from STATUS.md (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
