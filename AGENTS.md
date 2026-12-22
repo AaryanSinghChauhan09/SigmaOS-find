@@ -8,8 +8,8 @@ pets in the lease", "where they talk about sleep") and it finds the photo, PDF p
 or video, or code. The review and the roadmap (phases 7–10, progress log) live in the "SigmaOS Find — architecture review and
 roadmap" doc (claude.ai artifact c3ab6fa1-12a7-4c8c-8408-3570e457aec1); the UI design is the "SigmaOS Find UI redesign" canvas
 (claude.ai/artifact/FHmvhSzna65LQ5H3ZRBF9M). `PLAN.md` (the original phase 0–6 brief) is retired; `docs/` stays out
-of git. Reference checkouts next to this repo: `../SigmaOS-reference` (upstream SigmaOS reference, branch `main`),
-`../gpui-kit` (GPUI Kit at the pinned revision).
+of git. Reference checkouts next to this repo (when present): `../Sigma` (SigmaOS system
+reference, branch `main`), `../SigmaOS-gpui-kit` (GPUI Kit at the pinned revision).
 
 ## Status
 
@@ -216,7 +216,7 @@ require is the only arrangement that works everywhere. `sigmaos-find uninstall` 
 ## GPUI Kit notes for the window
 
 The UI was QuickJS scripts on GPUI Shell until 2026-10-17; it is now Rust, drawn to the design canvas in exact pixels
-(not rem steps: the canvas and SigmaOS's panels are pixel designs). GPUI Kit's agent guide (`../gpui-kit/skills/gpui-kit`)
+(not rem steps: the canvas and SigmaOS's panels are pixel designs). GPUI Kit's agent guide (`../SigmaOS-gpui-kit/skills/sigmaos-gpui-kit-maintenance/SKILL.md`)
 holds the coding rules; read it before structural changes.
 
 - `gpui_kit::init` first, then `theme::Palette::apply`, then `gpui_kit::open_window` (wraps the view in `Root`).
