@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** semantic file search component for SigmaOS
+- **Description:** Local, on-device semantic file search for SigmaOS. Press `SUPER + CTRL + G`, describe what
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-find` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
